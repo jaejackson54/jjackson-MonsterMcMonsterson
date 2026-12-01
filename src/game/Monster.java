@@ -27,19 +27,19 @@ public class Monster {
         if(special.equals("pfundstein")) {
             game.getGUI().displayMessage("Keep leading... to your DOOM!");
         }
-
     }
     
     // ACCESSOR METHODS
     public int health() { return this.health; }
+
     public double damage() { 
         if(special.equals("pfundstein")) {
             game.getGUI().displayMessage("INFRACTION!");
-            damage = damage *= 1.25; 
+            return Math.round((damage * 1.25) * 100.0 / 100.0); 
         }
-        if(special.equals("Doc. T")){
-            game.getGUI().displayMessage("GOOD MORNING GILMOUR!");
-            damage = damage /= 2; 
+        else if(special.equals("Dobby")){
+            game.getGUI().displayMessage("Do you have a sock for Dobby?");
+            return Math.round((damage / 2) * 100.0 / 100.0); 
         }
         return Math.round(damage * 100.0) / 100.0; }
     

@@ -41,7 +41,29 @@ public class Game {
         // Create the GUI
         gui = new MonsterBattleGUI("James' Monster Battle");
 
-        // TODO: Difficulty Selection
+        int numMonsters = chooseDifficulty(); 
+    }
+
+    private int chooseDifficulty() {
+        // Set button labels to difficulty levels
+        String[] difficulties = {"Easy (2)", "Medium (3)", "Hard (4)", "Extreme (5)"};
+        gui.setActionButtons(difficulties);
+        
+        // Display choice prompt
+        gui.displayMessage("---- CHOOSE DIFFICULTY ----");
+        
+        // Wait for player to click a button (0-3)
+        int choice = gui.waitForAction();
+        
+        // Determine number of monsters based on choice
+        int numMonsters = 2 + choice;  // 2, 3, 4, or 5 monsters
+        
+        gui.displayMessage("Difficulty selected: " + difficulties[choice] + " monsters!");
+        gui.pause(1500);
+        
+        return numMonsters;
+    } 
+        
 
         maxHealth = 100;
         playerHealth = 100;
@@ -51,7 +73,7 @@ public class Game {
         monsters = new ArrayList<>();
         monsters.add(new Monster(this));
         monsters.add(new Monster(this, "pfundstein"));
-        monsters.add(new Monster(this, "Doc. T"));
+        monsters.add(new Monster(this, "Dobby"));
         gui.updateMonsters(monsters);
 
         inventory = new ArrayList<>();
@@ -189,7 +211,7 @@ public class Game {
         inventory.add(new Item("Bazooka", "💣", () -> {
             for (Monster m : monsters) {
                 if (m.health() > 0) {
-                    m.takeDamage(damage * 2);
+                    m.takeDamage(damage);
                 }
             }
             gui.displayMessage("💣 BOOM! All monsters take " + damage + " damage!");
