@@ -64,7 +64,7 @@ public class Game {
         return numMonsters;
     } 
         
-
+        {
         maxHealth = 100;
         playerHealth = 100;
         gui.setPlayerMaxHealth(maxHealth);
