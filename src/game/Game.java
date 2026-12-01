@@ -79,7 +79,7 @@ public class Game {
         inventory = new ArrayList<>();
         addHealthPotion(20);
         addBomb(15);
-        addBazooka(30);
+        addGlock(30);
         gui.updateInventory(inventory);
 
         String[] buttons = { "Attack", "Defend", "Heal", "Use Item" };
@@ -207,14 +207,22 @@ public class Game {
 
     }
 
+<<<<<<< HEAD
     private void addBazooka(int damage) {
         inventory.add(new Item("Bazooka", "💣", () -> {
             for (Monster m : monsters) {
                 if (m.health() > 0) {
                     m.takeDamage(damage);
                 }
+=======
+    private void addGlock(int damage) {
+        inventory.add(new Item("Glock", "🔫", () -> {
+            Monster target = getRandomLivingMonster();
+            if(target != null){
+                target.takeDamage(damage);
+>>>>>>> a5e3d3115e5875a3337ba9d1adac573ed30aec28
             }
-            gui.displayMessage("💣 BOOM! All monsters take " + damage + " damage!");
+            gui.displayMessage("Bang 🔫!  All monsters take " + damage + " damage!");
             gui.updateMonsters(monsters);
         }));
 
