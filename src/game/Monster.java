@@ -59,7 +59,7 @@ public class Monster {
         game.getGUI().displayMessage("Dobby returned your stolen item!");
     }
 }
-    }
+    
     public void heal(int heal){health += heal; }
     
     public void playerTurnPassed() {

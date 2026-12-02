@@ -72,8 +72,8 @@ public class Game {
         monsters.add(new Monster(this, "Dobby"));
 
         for (int i = 2; i < numMonsters; i++) {
-    monsters.add(new Monster(this));
-}
+            monsters.add(new Monster(this));
+        }
 
         gui.updateMonsters(monsters);
 
@@ -101,6 +101,9 @@ public class Game {
             gui.displayMessage("Your turn! HP: " + playerHealth);
             int action = gui.waitForAction(); // Wait for button click (0-3)
             handlePlayerAction(action);
+                for (Monster m : monsters) {
+                    m.playerTurnPassed();
+                }
             gui.updateMonsters(monsters);
             gui.pause(500);
 
@@ -237,7 +240,7 @@ public class Game {
     }
 
     private void monsterAttack() {
-        Monster monster = getRandomLivingMonster(); // TODO: Be smarter. Only one monster gets a turn?
+        Monster monster = getRandomLivingMonster(); 
         double incomingDamage = monster.damage();
         if (shield > 0) {
             // reduce incoming dmg by shield
