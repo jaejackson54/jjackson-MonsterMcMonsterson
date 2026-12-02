@@ -7,6 +7,9 @@ public class Monster {
     private int speed;
     private String special; 
     private Game game; 
+    private Item itemStolen; 
+    private int turnsUntilSteal = 3;
+    private Item stolenItem = null;
 
     // CONSTRUCTOR
     public Monster(Game game){
@@ -47,8 +50,34 @@ public class Monster {
     public String special() { return this.special; }
 
     // MUTATOR METHODS
-    public void takeDamage(int dmg){health -= dmg; }
+    public void takeDamage(int dmg){
+        health -= damage; 
+
+         if (health <= 0 && stolenItem != null) {
+        game.returnStolenItem(stolenItem);
+        stolenItem = null;
+        game.getGUI().displayMessage("Dobby returned your stolen item!");
+    }
+}
+    }
     public void heal(int heal){health += heal; }
+    
+    public void playerTurnPassed() {
+    if (!special.equals("Dobby") || health <= 0 || stolenItem != null) {
+        return;
+    }
+
+    turnsUntilSteal--;
+
+    if (turnsUntilSteal <= 0) {
+        stolenItem = game.stealItem();
+        turnsUntilSteal = 3;
+
+        if (stolenItem != null) {
+            game.getGUI().displayMessage("Dobby stole an item!");
+        }
+    }
+}
 
     // UTILITY METHODS
     public void heal(Monster friend, int heal){

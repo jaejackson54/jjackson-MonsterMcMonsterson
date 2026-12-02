@@ -61,25 +61,26 @@ public class Game {
         gui.displayMessage("Difficulty selected: " + difficulties[choice] + " monsters!");
         gui.pause(1500);
         
-        return numMonsters;
-    } 
-        
-        {
         maxHealth = 100;
         playerHealth = 100;
         gui.setPlayerMaxHealth(maxHealth);
         gui.updatePlayerHealth(playerHealth);
 
         monsters = new ArrayList<>();
-        monsters.add(new Monster(this));
+
         monsters.add(new Monster(this, "pfundstein"));
         monsters.add(new Monster(this, "Dobby"));
+
+        for (int i = 2; i < numMonsters; i++) {
+    monsters.add(new Monster(this));
+}
+
         gui.updateMonsters(monsters);
 
         inventory = new ArrayList<>();
         addHealthPotion(20);
         addBomb(15);
-        addGlock(30);
+        addBazooka(30);
         gui.updateInventory(inventory);
 
         String[] buttons = { "Attack", "Defend", "Heal", "Use Item" };
@@ -87,6 +88,8 @@ public class Game {
 
         // Welcome message
         gui.displayMessage("Battle Start! Choose your action.");
+
+        return numMonsters;
     }
 
     // Player turn, then monster turn, until one side is gone.
@@ -207,25 +210,30 @@ public class Game {
 
     }
 
-<<<<<<< HEAD
     private void addBazooka(int damage) {
         inventory.add(new Item("Bazooka", "💣", () -> {
             for (Monster m : monsters) {
                 if (m.health() > 0) {
                     m.takeDamage(damage);
                 }
-=======
-    private void addGlock(int damage) {
-        inventory.add(new Item("Glock", "🔫", () -> {
-            Monster target = getRandomLivingMonster();
-            if(target != null){
-                target.takeDamage(damage);
->>>>>>> a5e3d3115e5875a3337ba9d1adac573ed30aec28
             }
-            gui.displayMessage("Bang 🔫!  All monsters take " + damage + " damage!");
+            gui.displayMessage("Boom! !  All monsters take " + damage + " damage!");
             gui.updateMonsters(monsters);
         }));
 
+    }
+
+    public Item stealItem() {
+    if (inventory.isEmpty()) return null;
+
+    Item stolen = inventory.remove(inventory.size() - 1);
+    gui.updateInventory(inventory);
+    return stolen;
+    }
+
+    public void returnStolenItem(Item item) {
+        inventory.add(item);
+        gui.updateInventory(inventory);
     }
 
     private void monsterAttack() {
@@ -244,9 +252,9 @@ public class Game {
                 gui.displayMessage("Owie!");
             }
         }
-        playerHealth -= monster.damage();
-        gui.displayMessage("Monster hits for " + monster.damage()); // you're ignoring the calculations you just made
-        gui.updatePlayerHealth(playerHealth);
+                playerHealth -= incomingDamage;
+                gui.displayMessage("Monster hits for " + incomingDamage);
+                gui.updatePlayerHealth(playerHealth);
     }
 
     // Helpers. Add your own below these two.
